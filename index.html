@@ -114,6 +114,14 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .btn:hover{transform:translateY(-2px)}
 .btn.dark{background:var(--ink);color:#fff;box-shadow:none}
 
+.bagband{display:grid;grid-template-columns:1fr 1fr;align-items:center;background:#F3E6DA}
+.bagband img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;display:block}
+.bagband .txt{padding:80px 8vw}
+.bagband .ttl{text-align:left}.bagband .ttl::after{margin-left:0}
+.bagband h3{font-family:var(--serif);font-size:28px;letter-spacing:.3em;margin-bottom:6px}
+.bagband .en{font-family:var(--en);letter-spacing:.2em;color:#8B2E2A;font-size:14px}
+.bagband p{font-size:14px;line-height:2.1;color:var(--ink2);margin-top:18px;max-width:420px}
+
 /* ===== shop / store ===== */
 .shop{background:var(--grad-soft);padding:110px 20px}
 .shop .ttl{text-align:center}
@@ -198,7 +206,7 @@ footer small{font-family:var(--en);font-size:12px;letter-spacing:.2em;color:var(
 .buy-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px}
 .gal-main{aspect-ratio:4/5;background:#fff;border-radius:8px;overflow:hidden}
 .gal-main img{width:100%;height:100%;object-fit:cover}
-.thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0 30px}
+.thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:10px 0 30px}
 .thumbs button{aspect-ratio:1;border-radius:6px;overflow:hidden;background:#fff;opacity:.55;outline-offset:2px;transition:.2s}
 .thumbs button.on{opacity:1;outline:2px solid var(--o)}
 .thumbs img{width:100%;height:100%;object-fit:cover}
@@ -291,6 +299,7 @@ footer small{font-family:var(--en);font-size:12px;letter-spacing:.2em;color:var(
   .howto{grid-template-columns:1fr}
   .news li a{gap:14px;flex-wrap:wrap}.news time{flex-basis:100%}
   .gift{padding:80px 24px}
+  .bagband{grid-template-columns:1fr}.bagband .txt{padding:50px 24px 70px}
   .f2{grid-template-columns:1fr}
   .tips,.buy-grid,.co-wrap{grid-template-columns:1fr}
   .buy-grid{gap:40px}
@@ -444,6 +453,17 @@ footer small{font-family:var(--en);font-size:12px;letter-spacing:.2em;color:var(
     <p>黃橘粉漸層的長型禮盒，一格一顆，整齊排列六顆慢融塔。綁上棉繩與吊卡，送禮自帶儀式感。可選原味、焦糖布蕾、可可提拉米蘇綜合組合。</p>
     <p style="font-family:var(--en);font-size:22px;color:var(--ink);margin:0 0 24px">NT$ 980 <small style="font-size:12px;font-family:var(--zh)">／ 6入</small></p>
     <button class="btn" data-add="gift" data-opt="0">加入購物車</button>
+  </div>
+</section>
+
+<!-- ===== GIFT BAG ===== -->
+<section class="bagband" id="bag">
+  <img class="reveal" src="bag.jpg" alt="慢融 SLOW MELT 品牌提袋">
+  <div class="txt reveal">
+    <h2 class="ttl">GIFT BAG</h2>
+    <h3>慢融提袋</h3>
+    <div class="en">SLOW MELT SHOPPING BAG</div>
+    <p>酒紅漸層到奶油白的紙提袋，正面是手寫體 slow melt，背面是白色火山 logo。配上深酒紅編織提繩，拎著禮盒出門，送禮更體面。</p>
   </div>
 </section>
 
@@ -640,7 +660,7 @@ $$('#menu a').forEach(a=>a.onclick=()=>$('#menu').classList.remove('on'));
 document.querySelector('a[href="#policy"]').onclick=()=>{$('#policy').open=true};
 
 /* ===== buy block ===== */
-const GALLERY=['giftbox.jpg','lineup.jpg','p-original.jpg','p-brulee.jpg','p-tiramisu.jpg'];
+const GALLERY=['giftbox.jpg','lineup.jpg','p-original.jpg','p-brulee.jpg','p-tiramisu.jpg','bag.jpg'];
 let bp={id:'original',opt:0,q:1};
 function renderBuy(){
   const p=find(bp.id);
