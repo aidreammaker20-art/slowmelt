@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>慢融 SLOW MELT｜生乳酪慢融塔</title>
+<meta name="claude:search" content="Brand and shop website for a raw cheesecake tart brand, with a yellow-orange-pink gradient look. Visitors read the brand story, browse three flavours and a gift box with prices per box size, add items to a cart and check out with delivery and payment choices.">
+<meta name="description" content="慢融 SLOW MELT — 入口慢慢融化的生乳酪塔。原味、焦糖布蕾、可可提拉米蘇，冷凍宅配全台。">
+<meta property="og:title" content="慢融 SLOW MELT">
+<meta property="og:description" content="入口慢慢融化的生乳酪塔，冷凍宅配全台。">
+<meta property="og:image" content="giftbox.jpg">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --y:#FFD36E; --o:#FF8A3D; --p:#FF6F91; --red:#E9542A; --cream:#FBEBD3;
+  --ink:#2B1A14; --ink2:#5b463c; --dark:#1d1512;
+  --grad:linear-gradient(135deg,#FFE08A 0%,#FFB25B 35%,#FF8A55 65%,#FF7FA0 100%);
+  --grad-soft:linear-gradient(135deg,#FFF6E2 0%,#FFE6C8 50%,#FFE0E6 100%);
+  --en:'Oswald',sans-serif; --zh:'Noto Sans TC',sans-serif; --serif:'Noto Serif TC',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--zh);color:var(--ink);background:#fff;line-height:1.8;letter-spacing:.06em;padding-bottom:40px}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+
+/* ===== fixed header ===== */
+.hd{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:flex-start;padding:18px 20px;pointer-events:none}
+.hd>*{pointer-events:auto}
+.wordmark{font-family:var(--en);font-weight:500;font-size:13px;letter-spacing:.32em;line-height:1.6;color:var(--ink);mix-blend-mode:multiply}
+.wordmark b{display:block;font-family:var(--zh);font-size:15px;letter-spacing:.4em}
+.hd-r{display:flex;gap:10px;align-items:center}
+.pill{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:6px 16px;font-family:var(--en);font-size:13px;letter-spacing:.15em;background:rgba(255,255,255,.35);backdrop-filter:blur(6px);display:flex;gap:8px;align-items:center}
+.pill .n{background:var(--red);color:#fff;border-radius:99px;min-width:20px;height:20px;font-size:11px;display:inline-grid;place-items:center;padding:0 6px;letter-spacing:0}
+.menu{position:fixed;inset:0;z-index:60;background:var(--grad);display:grid;place-items:center;opacity:0;visibility:hidden;transition:.4s}
+.menu.on{opacity:1;visibility:visible}
+.menu ul{list-style:none;text-align:center}
+.menu li a{display:block;font-family:var(--en);font-size:30px;letter-spacing:.25em;padding:8px 0;color:#fff}
+.menu li small{display:block;font-family:var(--zh);font-size:13px;letter-spacing:.3em;margin-top:-6px;color:rgba(255,255,255,.85)}
+.menu .x{position:absolute;top:18px;right:20px}
+
+/* ===== hero ===== */
+.hero{min-height:100vh;background:var(--grad);display:grid;place-items:center;text-align:center;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.45),transparent 55%);pointer-events:none}
+.hero-in{position:relative;z-index:1;padding:90px 20px 150px}
+.hero-logo{width:min(230px,52vw);margin:0 auto;filter:drop-shadow(0 14px 30px rgba(180,60,30,.18))}
+.hero h1{font-family:var(--serif);font-size:clamp(34px,6vw,54px);letter-spacing:.5em;margin:18px 0 0 .5em;color:var(--ink)}
+.hero p{font-size:13px;color:var(--ink2);margin-top:10px;letter-spacing:.14em}
+.scroll{position:absolute;bottom:52px;left:50%;transform:translateX(-50%);font-family:var(--en);font-size:11px;letter-spacing:.3em;z-index:1}
+.scroll::after{content:"";display:block;width:1px;height:44px;background:var(--ink);margin:8px auto 0;animation:dr 2s infinite}
+@keyframes dr{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ===== notice band ===== */
+.notice{background:linear-gradient(120deg,#E9542A,#F0567A);color:#fff;padding:46px 20px}
+.notice .in{max-width:760px;margin:auto;font-weight:700;font-size:15px;line-height:2}
+.notice small{display:block;font-size:13px;margin-top:6px;opacity:.95}
+
+/* ===== about ===== */
+.about{position:relative;min-height:78vh;display:grid;place-items:center;color:#fff;overflow:hidden;background:#2a1a14}
+.about .bg{position:absolute;inset:0;background:url(lineup.jpg) center/cover;opacity:.38;filter:saturate(1.1)}
+.about .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(29,21,18,.3),rgba(29,21,18,.75))}
+.about .big{position:absolute;top:50%;left:0;transform:translateY(-50%);white-space:nowrap;font-family:var(--en);font-size:22vw;letter-spacing:.06em;color:rgba(255,255,255,.07);line-height:1;pointer-events:none}
+.about .in{position:relative;max-width:560px;padding:80px 24px;text-align:center}
+.ttl{font-family:var(--en);font-size:17px;letter-spacing:.4em;margin-bottom:26px}
+.ttl::after{content:"";display:block;width:24px;height:1px;background:currentColor;margin:12px auto 0}
+.about p{font-size:15px;line-height:2.3}
+
+/* ===== news ===== */
+.news{background:linear-gradient(160deg,#2c1d17,#1a1210);color:#e8dcd2;padding:110px 20px}
+.news ul{list-style:none;max-width:760px;margin:auto;border-top:1px solid rgba(255,190,140,.25)}
+.news li{border-bottom:1px solid rgba(255,190,140,.25)}
+.news li a{display:flex;gap:30px;align-items:center;padding:22px 4px;font-size:14px;transition:.3s}
+.news li a:hover{color:#fff;padding-left:10px}
+.news time{font-family:var(--en);font-size:13px;color:#ffb98a;flex:0 0 90px}
+.news li a span{flex:1}
+.news li a::after{content:"→";opacity:.6}
+
+/* ===== products ===== */
+.feat{display:grid;grid-template-columns:1fr 1fr;min-height:90vh}
+.feat .img{background:#E9D9C6 url(p-original.jpg) center 55%/cover no-repeat;min-height:420px}
+.feat .txt{background:var(--grad);padding:90px 8vw;display:flex;flex-direction:column;justify-content:center}
+.feat .ttl{text-align:left;margin-bottom:40px}.feat .ttl::after{margin-left:0}
+.feat h3{font-family:var(--en);font-size:clamp(26px,3vw,38px);letter-spacing:.14em;line-height:1.3}
+.feat h4{font-size:14px;margin:6px 0 22px;letter-spacing:.2em}
+.feat p{font-size:14px;line-height:2.1;max-width:440px}
+.grid{display:grid;grid-template-columns:1fr 1fr;background:var(--grad-soft)}
+.card{padding:80px 7vw 60px;text-align:center;border-right:1px solid rgba(233,84,42,.12)}
+.card:nth-child(2n){border-right:0}
+.card .pic{width:220px;height:220px;margin:0 auto 28px;background:#fff;display:grid;place-items:center;overflow:hidden;border-radius:2px;box-shadow:0 10px 30px rgba(233,84,42,.12)}
+.card .pic img{width:100%;height:100%;object-fit:cover}
+.card h3{font-family:var(--en);font-size:24px;letter-spacing:.18em}
+.card h4{font-size:13px;letter-spacing:.2em;color:var(--ink2);margin-bottom:18px}
+.card p{font-size:13.5px;text-align:left;line-height:2;color:var(--ink2);min-height:84px}
+.tiers{margin-top:22px;border-top:1px solid rgba(43,26,20,.2);padding-top:16px}
+.tier{display:flex;justify-content:space-between;align-items:center;padding:8px 0;font-size:14px}
+.tier b{font-family:var(--en);font-weight:500;letter-spacing:.06em}
+.add{border:1px solid var(--ink);padding:6px 14px;font-size:12px;letter-spacing:.15em;transition:.25s}
+.add:hover{background:var(--ink);color:#fff}
+.tax{font-size:11px;text-align:right;color:var(--ink2);margin-top:8px}
+.strip{background:var(--dark);color:#fff;text-align:center;font-size:12px;padding:12px}
+
+/* ===== gift ===== */
+.gift{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:6vw;padding:120px 8vw;background:#fff}
+.gift img{max-height:680px;margin:auto;box-shadow:0 20px 50px rgba(120,40,20,.18)}
+.gift .ttl{text-align:left}.gift .ttl::after{margin-left:0}
+.gift h3{font-family:var(--serif);font-size:30px;letter-spacing:.3em;margin-bottom:6px}
+.gift .en{font-family:var(--en);letter-spacing:.2em;color:var(--red);font-size:14px}
+.gift p{font-size:14px;line-height:2.1;color:var(--ink2);margin:20px 0}
+.btn{display:inline-block;background:var(--grad);color:var(--ink);padding:14px 34px;font-weight:700;letter-spacing:.2em;font-size:14px;box-shadow:0 8px 22px rgba(255,111,145,.25);transition:.25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.dark{background:var(--ink);color:#fff;box-shadow:none}
+
+/* ===== shop / store ===== */
+.shop{background:var(--grad-soft);padding:110px 20px}
+.shop .ttl{text-align:center}
+.shop ul{list-style:none;max-width:760px;margin:auto;border-top:1px solid rgba(43,26,20,.2)}
+.shop li{display:grid;grid-template-columns:240px 1fr;padding:22px 0;border-bottom:1px solid rgba(43,26,20,.2);font-size:14px}
+.shop li b{font-weight:700}
+.shop li span{color:var(--ink2);line-height:2}
+.howto{max-width:760px;margin:60px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.howto div{background:#fff;padding:24px 18px;text-align:center;font-size:13px;color:var(--ink2)}
+.howto i{display:block;font-style:normal;font-family:var(--en);font-size:26px;color:var(--red)}
+.howto strong{display:block;color:var(--ink);font-size:15px;margin:4px 0}
+
+footer{background:var(--grad);padding:90px 20px 80px;text-align:center}
+footer img{width:110px;margin:0 auto 24px}
+footer nav{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;font-size:13px;margin-bottom:26px}
+footer small{font-family:var(--en);font-size:12px;letter-spacing:.2em;color:var(--ink)}
+
+.bar{position:fixed;inset:auto 0 0 0;z-index:40;background:linear-gradient(90deg,#2b1a14,#4a2418);color:#fff;text-align:center;font-size:13px;font-weight:700;padding:10px;letter-spacing:.12em}
+.bar a{text-decoration:underline;text-underline-offset:4px}
+
+/* ===== cart drawer ===== */
+.ov{position:fixed;inset:0;background:rgba(29,21,18,.45);z-index:70;opacity:0;visibility:hidden;transition:.3s}
+.ov.on{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:#fff;z-index:80;transform:translateX(100%);transition:.35s;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;background:var(--grad);font-family:var(--en);letter-spacing:.25em}
+.db{flex:1;overflow:auto;padding:10px 24px}
+.empty{text-align:center;color:var(--ink2);padding:60px 0;font-size:14px}
+.ci{display:grid;grid-template-columns:68px 1fr auto;gap:14px;padding:16px 0;border-bottom:1px solid #f0e2d6;align-items:center}
+.ci img{width:68px;height:68px;object-fit:cover;background:#fff7ee}
+.ci h5{font-size:14px;font-weight:700;letter-spacing:.06em}
+.ci small{color:var(--ink2);font-size:12px}
+.qty{display:flex;align-items:center;border:1px solid #e5d2c3;margin-top:6px;width:max-content}
+.qty button{width:28px;height:26px}
+.qty span{width:28px;text-align:center;font-size:13px}
+.ci .pr{text-align:right;font-family:var(--en);font-size:15px}
+.ci .rm{display:block;font-size:11px;color:#b0897a;margin-top:6px;margin-left:auto}
+.df{padding:20px 24px;border-top:1px solid #f0e2d6;font-size:14px}
+.row{display:flex;justify-content:space-between;padding:3px 0}
+.row.t{font-size:17px;font-weight:700;margin-top:6px}
+.free{font-size:12px;color:var(--red);margin:6px 0 12px}
+.df .btn{width:100%;text-align:center}
+
+/* ===== tips ===== */
+.tips{display:grid;grid-template-columns:1fr 1fr;gap:6vw;max-width:1040px;margin:auto;padding:120px 24px}
+.tips .big{font-family:var(--serif);font-size:clamp(44px,7vw,84px);line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.08em}
+.tips h3{font-size:20px;letter-spacing:.2em;margin:22px 0 16px;font-weight:500}
+.tips .lead{font-size:14px;color:var(--ink2);line-height:2.1}
+.tip{display:grid;grid-template-columns:34px 84px 1fr;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid #f3e1d3}
+.tip b{font-family:var(--en);font-size:15px;color:var(--red)}
+.tip .ic{width:84px;height:84px;border-radius:50%;overflow:hidden;position:relative}
+.tip .ic img{width:100%;height:100%;object-fit:cover}
+.tip .ic::after{content:"";position:absolute;inset:0}
+.tip:nth-child(1) .ic::after{background:rgba(255,211,110,.25)}
+.tip:nth-child(2) .ic::after{background:rgba(255,138,61,.25)}
+.tip:nth-child(3) .ic::after{background:rgba(140,190,255,.35)}
+.tip h4{font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tip h4 i{font-style:normal;font-size:11px;background:var(--p);color:#fff;padding:2px 10px;clip-path:polygon(8px 0,100% 0,100% 100%,0 100%);letter-spacing:.1em}
+.tip p{font-size:13px;color:var(--ink2);line-height:1.9}
+
+/* ===== buy (product purchase block) ===== */
+.buy{background:#FFFBF6;padding:100px 24px 120px}
+.buy-in{max-width:1040px;margin:auto}
+.buy h2{font-family:var(--en);font-weight:500;font-size:clamp(34px,5vw,58px);letter-spacing:.12em;line-height:1.1}
+.buy .zh{font-size:15px;letter-spacing:.3em;color:var(--ink2);margin:6px 0 30px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{border:1px solid #e3cfc0;border-radius:99px;padding:8px 18px;font-size:13px;background:#fff;transition:.2s}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chips-l{font-size:12px;color:var(--ink2);margin:14px 0 8px;letter-spacing:.15em}
+.price-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;margin:26px 0 60px;padding-top:24px;border-top:1px solid #f0dccd}
+.price{font-family:var(--en);font-size:28px;font-weight:500}
+.price small{font-family:var(--zh);font-size:12px;color:var(--ink2);margin-left:6px}
+.price small a{text-decoration:underline}
+.act{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.qbox{display:flex;align-items:center;border:1px solid #e3cfc0;border-radius:99px;background:#fff;height:50px}
+.qbox button{width:44px;height:100%;font-size:18px}
+.qbox span{width:28px;text-align:center;font-family:var(--en)}
+.rbtn{height:50px;padding:0 34px;border-radius:99px;font-size:14px;letter-spacing:.15em;font-weight:700;transition:.25s}
+.rbtn.dk{background:var(--ink);color:#fff}
+.rbtn.gd{background:var(--grad);color:var(--ink);box-shadow:0 8px 22px rgba(255,111,145,.25)}
+.rbtn:hover{transform:translateY(-2px)}
+.buy-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px}
+.gal-main{aspect-ratio:4/5;background:#fff;border-radius:8px;overflow:hidden}
+.gal-main img{width:100%;height:100%;object-fit:cover}
+.thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0 30px}
+.thumbs button{aspect-ratio:1;border-radius:6px;overflow:hidden;background:#fff;opacity:.55;outline-offset:2px;transition:.2s}
+.thumbs button.on{opacity:1;outline:2px solid var(--o)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.acc details{border-bottom:1px solid var(--ink)}
+.acc summary{list-style:none;display:flex;justify-content:space-between;padding:18px 0;font-size:14px;font-weight:700;cursor:pointer;letter-spacing:.1em}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::before{content:"●";font-size:8px;margin-right:14px;align-self:center}
+.acc summary span{flex:1}
+.acc summary::after{content:"+";font-size:22px;font-weight:300;line-height:1}
+.acc details[open] summary::after{content:"−"}
+.acc details p{font-size:13px;color:var(--ink2);padding:0 0 18px 22px;line-height:2}
+.terms h4{font-size:14px;margin:22px 0 8px;letter-spacing:.1em}.terms h4:first-child{margin-top:0}
+.terms p{font-size:13px;color:var(--ink2);line-height:1.95}
+
+/* ===== checkout (one-page, two columns) ===== */
+.co{position:fixed;inset:0;z-index:90;background:#fff;overflow:auto;display:none}
+.co.on{display:block}
+.co-wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:100%}
+.co-l{padding:40px 5vw 60px;display:flex;justify-content:flex-end}
+.co-l>div{width:100%;max-width:560px}
+.co-r{background:#FFF3E8;border-left:1px solid #f3dccb;padding:40px 5vw}
+.co-r>div{max-width:420px;position:sticky;top:40px}
+.co-logo{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.co-logo img{height:64px}
+.co-logo button{font-size:13px;text-decoration:underline;color:var(--ink2)}
+.crumb{font-size:12px;color:var(--ink2);margin-bottom:28px;letter-spacing:.08em}
+.crumb b{color:var(--ink)}
+.sec{margin-bottom:30px}
+.sec h3{font-size:18px;font-weight:700;letter-spacing:.08em;margin-bottom:12px;display:flex;justify-content:space-between;align-items:baseline}
+.sec h3 small{font-size:12px;font-weight:400;color:var(--ink2)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fld{display:block;margin-bottom:10px;position:relative}
+.fld input,.fld select,.fld textarea{width:100%;padding:14px 12px;border:1px solid #dccbbd;border-radius:6px;font:inherit;font-size:15px;background:#fff;color:var(--ink);letter-spacing:.02em}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--o);box-shadow:0 0 0 1px var(--o)}
+.fld.bad input{border-color:#d0342c;box-shadow:0 0 0 1px #d0342c}
+.chk{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--ink2);margin:6px 0 4px;cursor:pointer}
+.chk input{accent-color:var(--red);width:16px;height:16px}
+.rg{border:1px solid #dccbbd;border-radius:6px;overflow:hidden}
+.ro{display:flex;gap:12px;align-items:flex-start;padding:16px 14px;border-bottom:1px solid #dccbbd;cursor:pointer;font-size:14px}
+.ro:last-child{border-bottom:0}
+.ro input{accent-color:var(--red);margin-top:4px;width:16px;height:16px;flex:none}
+.ro .t{flex:1}
+.ro small{display:block;color:var(--ink2);font-size:12px;margin-top:2px}
+.ro .p{font-family:var(--en);white-space:nowrap}
+.ro:has(input:checked){background:#FFF6EF;box-shadow:inset 0 0 0 1px var(--red)}
+.ro:has(input:disabled){opacity:.45;cursor:not-allowed}
+.ro-more{display:none;padding:14px 16px 16px 42px;background:#FBF3EC;font-size:13px;color:var(--ink2);border-bottom:1px solid #dccbbd}
+.ro:has(input:checked)+.ro-more{display:block}
+.secure{font-size:12px;color:var(--ink2);margin-bottom:10px}
+.paybtn{width:100%;height:58px;border-radius:8px;background:var(--grad);font-size:17px;font-weight:700;letter-spacing:.2em;color:var(--ink);margin-top:8px;box-shadow:0 8px 22px rgba(255,111,145,.22)}
+.err{color:#d0342c;font-size:13px;margin-top:10px;display:none}
+.co-foot{border-top:1px solid #f0dccd;margin-top:40px;padding-top:16px;display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--ink2)}
+.co-foot a{text-decoration:underline}
+.oi{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;margin-bottom:14px;font-size:14px}
+.oi .th{position:relative;width:64px;height:64px;border-radius:8px;border:1px solid #ecd6c6;background:#fff}
+.oi .th img{width:100%;height:100%;object-fit:cover;border-radius:8px}
+.oi .th em{position:absolute;top:-8px;right:-8px;background:rgba(43,26,20,.8);color:#fff;font-style:normal;font-size:12px;min-width:21px;height:21px;border-radius:99px;display:grid;place-items:center;padding:0 5px}
+.oi small{display:block;color:var(--ink2);font-size:12px}
+.oi .pr{font-family:var(--en)}
+.coupon{display:flex;gap:10px;margin:20px 0}
+.coupon .fld{flex:1;margin:0}
+.coupon button{padding:0 20px;border-radius:6px;background:#e8d5c6;font-size:14px;font-weight:700;color:var(--ink2)}
+.coupon button.ok{background:var(--ink);color:#fff}
+.cmsg{font-size:12px;margin:-12px 0 14px;color:var(--red)}
+.trow{display:flex;justify-content:space-between;font-size:14px;padding:4px 0}
+.trow.g{color:#2f8a4f}
+.trow.tt{font-size:19px;font-weight:700;padding-top:12px;align-items:baseline}
+.trow.tt small{font-size:12px;color:var(--ink2);font-weight:400;margin-right:6px}
+.msum{display:none}
+.done-h{display:flex;gap:14px;align-items:center;margin-bottom:22px}
+.done-h .ck{width:50px;height:50px;border-radius:50%;border:2px solid var(--red);display:grid;place-items:center;color:var(--red);font-size:24px;flex:none}
+.done-h small{color:var(--ink2);font-size:13px}
+.done-h h2{font-size:22px;letter-spacing:.06em}
+.dbox{border:1px solid #dccbbd;border-radius:8px;padding:20px;margin-bottom:16px;font-size:14px;line-height:1.9}
+.dbox h4{font-size:15px;margin-bottom:6px}
+.dbox .g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.dbox .g2 b{display:block;font-size:13px;margin-top:6px}
+.bank{background:#FFF6EF;padding:14px 16px;border-radius:6px;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:70px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 22px;font-size:13px;z-index:100;opacity:0;transition:.3s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+.reveal{opacity:0;transform:translateY(30px);transition:1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:820px){
+  .feat,.grid,.gift,.co-in{grid-template-columns:1fr}
+  .feat .img{min-height:56vh}
+  .card{border-right:0;border-bottom:1px solid rgba(233,84,42,.12)}
+  .shop li{grid-template-columns:1fr}
+  .howto{grid-template-columns:1fr}
+  .news li a{gap:14px;flex-wrap:wrap}.news time{flex-basis:100%}
+  .gift{padding:80px 24px}
+  .f2{grid-template-columns:1fr}
+  .tips,.buy-grid,.co-wrap{grid-template-columns:1fr}
+  .buy-grid{gap:40px}
+  .co-r{display:none}
+  .co-l{padding:24px 18px 60px}
+  .msum{display:flex!important}
+  .tip{grid-template-columns:28px 64px 1fr}.tip .ic{width:64px;height:64px}
+  .dbox .g2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="hd">
+  <a href="#top" class="wordmark"><b>慢融</b>SLOW<br>MELT</a>
+  <div class="hd-r">
+    <button class="pill" id="cartBtn" aria-label="購物車">CART <span class="n" id="cartN">0</span></button>
+    <button class="pill" id="menuBtn">MENU ☰</button>
+  </div>
+</header>
+<nav class="menu" id="menu">
+  <button class="pill x" id="menuX">CLOSE ✕</button>
+  <ul>
+    <li><a href="#about">ABOUT<small>品牌故事</small></a></li>
+    <li><a href="#news">NEWS<small>最新消息</small></a></li>
+    <li><a href="#products">PRODUCTS<small>商品介紹</small></a></li>
+    <li><a href="#tips">TIPS<small>享用方式</small></a></li>
+    <li><a href="#buy">ONLINE SHOP<small>線上購買</small></a></li>
+    <li><a href="#gift">GIFT BOX<small>慢融禮盒</small></a></li>
+    <li><a href="#shop">SHOP<small>購買方式</small></a></li>
+  </ul>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="top">
+  <div class="hero-in">
+    <img class="hero-logo" src="logo.png" alt="慢融 SLOW MELT">
+    <h1>慢融</h1>
+    <p>Let it melt, slowly. 入口之後，慢慢融化的生乳酪。</p>
+  </div>
+  <div class="scroll">SCROLL</div>
+</section>
+
+<!-- ===== NOTICE ===== -->
+<section class="notice">
+  <div class="in">
+    慢融全系列為冷凍生乳酪甜點，僅透過官方網站與授權通路販售。非官方通路購買之商品，無法保證冷鏈運送與保存品質，敬請留意。
+    <small>※ 收到商品請立即冷凍保存，食用前冷藏退冰 30–60 分鐘，口感最佳。</small>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="about" id="about">
+  <div class="bg"></div>
+  <div class="big">SLOW MELT</div>
+  <div class="in reveal">
+    <h2 class="ttl">ABOUT</h2>
+    <p>一口咬下，酥脆的塔殼先發出聲響，<br>接著生乳酪在舌尖慢慢融開。<br>我們把乳酪的濃郁與輕盈，<br>封存在一顆小小的慢融塔裡——<br>不急，讓美好的時刻慢慢來。</p>
+  </div>
+</section>
+
+<!-- ===== NEWS ===== -->
+<section class="news" id="news">
+  <h2 class="ttl" style="text-align:center">NEWS</h2>
+  <ul class="reveal">
+    <li><a href="#products"><time>2026.12.10</time><span>慢融 SLOW MELT 官方網站正式上線！</span></a></li>
+    <li><a href="#gift"><time>2026.12.10</time><span>新春限定「慢融 6 入禮盒」開放預購</span></a></li>
+    <li><a href="#shop"><time>2026.12.10</time><span>全台冷凍宅配，單筆滿 NT$1,500 免運費</span></a></li>
+  </ul>
+</section>
+
+<!-- ===== PRODUCTS ===== -->
+<section id="products">
+  <div class="feat">
+    <div class="img" role="img" aria-label="慢融 原味生乳酪塔"></div>
+    <div class="txt reveal">
+      <h2 class="ttl">PRODUCTS</h2>
+      <h3>SLOW MELT ORIGINAL</h3>
+      <h4>原味生乳酪慢融塔</h4>
+      <p>濃醇奶油乳酪打發成輕盈的生乳酪，擠成標誌性的水滴尖頂，坐落在烤得香酥的方形塔殼上。冷凍保存、冷藏退冰，入口綿密、慢慢融化。</p>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="strip">※ 價格全部均為含稅價。冷凍商品恕不接受到貨後退換，敬請見諒。</div>
+</section>
+
+<!-- ===== TIPS ===== -->
+<section class="tips" id="tips">
+  <div class="reveal">
+    <div class="big">Tips</div>
+    <h3>美味的享用方式</h3>
+    <p class="lead">慢融的好吃，在於酥脆塔殼和綿密生乳酪的對比。退冰後請盡早享用，別讓塔殼變軟。<br>※ 退冰後請於當日食用完畢，勿再次冷凍。</p>
+  </div>
+  <div class="reveal">
+    <div class="tip"><b>01.</b><div class="ic"><img src="sq-original.jpg" alt=""></div><div><h4>冷藏退冰 <i>推薦</i></h4><p>冷藏 1～2 小時。乳酪變得柔滑綿密，入口慢慢融化。</p></div></div>
+    <div class="tip"><b>02.</b><div class="ic"><img src="sq-brulee.jpg" alt=""></div><div><h4>半解凍</h4><p>室溫 20～30 分鐘。外圍綿滑、中心微冰，一次吃到兩種口感。</p></div></div>
+    <div class="tip"><b>03.</b><div class="ic"><img src="sq-tiramisu.jpg" alt=""></div><div><h4>冷凍直接吃</h4><p>從冷凍庫取出放 3～5 分鐘，像冰淇淋般清爽。</p></div></div>
+  </div>
+</section>
+
+<!-- ===== BUY ===== -->
+<section class="buy" id="buy">
+  <div class="buy-in">
+    <h2 id="bTitle">SLOW MELT</h2>
+    <div class="zh" id="bZh"></div>
+    <div class="chips-l">口味</div><div class="chips" id="bFlavor"></div>
+    <div class="chips-l">規格</div><div class="chips" id="bSize"></div>
+    <div class="price-row">
+      <div class="price" id="bPrice"></div>
+      <div class="act">
+        <div class="qbox"><button type="button" id="bMinus" aria-label="減少">−</button><span id="bQty">1</span><button type="button" id="bPlus" aria-label="增加">＋</button></div>
+        <button class="rbtn dk" type="button" id="bAdd">加入購物車</button>
+        <button class="rbtn gd" type="button" id="bNow">立即購買</button>
+      </div>
+    </div>
+    <div class="buy-grid">
+      <div>
+        <div class="gal-main"><img id="gMain" src="giftbox.jpg" alt="慢融商品照片"></div>
+        <div class="thumbs" id="thumbs"></div>
+        <div class="acc">
+          <details><summary><span>成分與過敏原</span></summary><p>（待補：請依實際配方填寫成分及過敏原標示）</p></details>
+          <details><summary><span>內容量</span></summary><p id="accSize"></p></details>
+          <details><summary><span>保存方式</span></summary><p>請置於 -18°C 以下冷凍保存。退冰後請冷藏，並於當日食用完畢。</p></details>
+          <details><summary><span>賞味期限</span></summary><p>（待補：請依實際檢驗結果填寫冷凍保存天數）</p></details>
+        </div>
+      </div>
+      <div class="terms">
+        <h4>購買注意事項</h4>
+        <p>每人每筆訂單限購 6 盒。商品於付款完成時才保留庫存，放入購物車不代表已保留，敬請見諒。<br>※ 請勿以轉售為目的購買。</p>
+        <h4>運費</h4>
+        <p id="tShip"></p>
+        <h4>出貨方式</h4>
+        <p>黑貓宅急便冷凍配送。下單後 3–5 個工作天出貨，可指定到貨日；遇天候或連假可能延遲。</p>
+        <h4>退換貨</h4>
+        <p>冷凍食品屬易腐敗商品，不適用七日鑑賞期。若運送途中損壞，請於到貨 24 小時內拍照聯繫客服。</p>
+        <h4>Email 填寫提醒</h4>
+        <p>訂單確認信會寄到您填寫的信箱，建議使用 Gmail 等常用信箱，並留意垃圾郵件匣。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GIFT ===== -->
+<section class="gift" id="gift">
+  <img class="reveal" src="giftbox.jpg" alt="慢融禮盒" style="border-radius:4px">
+  <div class="reveal">
+    <h2 class="ttl">GIFT BOX</h2>
+    <h3>慢融禮盒</h3>
+    <div class="en">SLOW MELT 6PCS GIFT BOX</div>
+    <p>黃橘粉漸層的長型禮盒，一格一顆，整齊排列六顆慢融塔。綁上棉繩與吊卡，送禮自帶儀式感。可選原味、焦糖布蕾、可可提拉米蘇綜合組合。</p>
+    <p style="font-family:var(--en);font-size:22px;color:var(--ink);margin:0 0 24px">NT$ 980 <small style="font-size:12px;font-family:var(--zh)">／ 6入</small></p>
+    <button class="btn" data-add="gift" data-opt="0">加入購物車</button>
+  </div>
+</section>
+
+<!-- ===== SHOP ===== -->
+<section class="shop" id="shop">
+  <h2 class="ttl">SHOP</h2>
+  <ul class="reveal">
+    <li><b>官方網站</b><span>24 小時線上訂購｜黑貓冷凍宅配全台<br>下單後 3–5 個工作天出貨，可指定到貨日</span></li>
+    <li><b>門市自取</b><span>（門市地址待公告）<br>10:00–20:00</span></li>
+    <li><b>企業／大量訂購</b><span>單筆 30 盒以上享企業優惠，請來信洽詢<br>hello@slowmelt.tw</span></li>
+  </ul>
+  <div class="howto">
+    <div><i>01</i><strong>選購商品</strong>選擇口味與入數，加入購物車</div>
+    <div><i>02</i><strong>填寫資料</strong>收件資訊、到貨日與付款方式</div>
+    <div><i>03</i><strong>冷凍到府</strong>黑貓低溫宅配，冷凍送達</div>
+  </div>
+</section>
+
+<footer>
+  <img src="logo.png" alt="慢融 SLOW MELT">
+  <nav><a href="#about">品牌故事</a><a href="#products">商品介紹</a><a href="#shop">購買方式</a><a href="#policy">退換貨與隱私權政策</a></nav>
+  <details id="policy" style="max-width:640px;margin:0 auto 26px;font-size:13px;text-align:left"><summary style="cursor:pointer;text-align:center">退換貨與隱私權政策</summary><p style="margin-top:10px">冷凍食品屬易腐敗商品，依消保法規定不適用七日鑑賞期。商品若運送途中損壞，請於到貨 24 小時內拍照聯繫客服，我們將為您處理。您的個人資料僅用於訂單處理與配送。</p></details>
+  <small>©SLOW MELT ALL RIGHTS RESERVED.</small>
+</footer>
+
+<div class="bar"><a href="#buy">冷凍宅配全台・滿 NT$1,500 免運</a></div>
+
+<!-- ===== CART DRAWER ===== -->
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="drawer" aria-label="購物車">
+  <div class="dh">CART 購物車 <button id="drawerX">✕</button></div>
+  <div class="db" id="cartList"></div>
+  <div class="df" id="cartFoot"></div>
+</aside>
+
+<!-- ===== CHECKOUT ===== -->
+<div class="co" id="co" aria-label="結帳">
+  <div class="co-wrap">
+    <div class="co-l"><div>
+      <div class="co-logo"><img src="logo.png" alt="慢融 SLOW MELT"><button type="button" id="coX">← 返回購物車</button></div>
+      <div class="crumb" id="crumb">購物車 › <b>資訊與付款</b> › 完成訂購</div>
+      <button type="button" class="msum rg" id="msumBtn" style="width:100%;padding:14px;display:none;justify-content:space-between;margin-bottom:20px;font-size:14px;background:#FFF3E8"><span>顯示訂單摘要 ▾</span><b id="msumTotal"></b></button>
+      <div id="msumBox" style="display:none;margin-bottom:24px"></div>
+      <form id="coForm" novalidate>
+        <div class="sec">
+          <h3>聯絡資訊</h3>
+          <label class="fld"><input name="email" type="email" placeholder="電子郵件" autocomplete="email"></label>
+          <label class="chk"><input type="checkbox" name="news" checked> 以電子郵件接收新品與優惠消息</label>
+        </div>
+        <div class="sec">
+          <h3>運送方式</h3>
+          <div class="rg">
+            <label class="ro"><input type="radio" name="ship" value="home" checked><span class="t">黑貓冷凍宅配<small>下單後 3–5 個工作天出貨，可指定到貨日</small></span><span class="p" id="shipP"></span></label>
+            <label class="ro"><input type="radio" name="ship" value="pickup"><span class="t">門市自取<small>備貨完成後簡訊通知取貨</small></span><span class="p">免費</span></label>
+          </div>
+        </div>
+        <div class="sec" id="addrSec">
+          <h3>收件資訊</h3>
+          <label class="fld"><select name="country" disabled><option>台灣</option></select></label>
+          <div class="f2">
+            <label class="fld"><input name="name" placeholder="收件人姓名" autocomplete="name"></label>
+            <label class="fld"><input name="phone" placeholder="手機（09xxxxxxxx）" inputmode="tel" autocomplete="tel"></label>
+          </div>
+          <div id="addrBox">
+            <div class="f2">
+              <label class="fld"><select name="city"></select></label>
+              <label class="fld"><input name="zip" placeholder="郵遞區號" inputmode="numeric" maxlength="6" autocomplete="postal-code"></label>
+            </div>
+            <label class="fld"><input name="addr" placeholder="地址（區、路、號、樓）" autocomplete="street-address"></label>
+            <div class="f2">
+              <label class="fld"><input name="date" type="date" id="dateIn" aria-label="希望到貨日"></label>
+              <label class="fld"><select name="slot" aria-label="到貨時段"><option>到貨時段：不指定</option><option>13 點前</option><option>14–18 點</option></select></label>
+            </div>
+          </div>
+          <label class="fld"><textarea name="note" rows="2" placeholder="備註（禮盒吊卡祝福語等，選填）"></textarea></label>
+        </div>
+        <div class="sec">
+          <h3>付款 <small>所有交易皆經安全加密處理</small></h3>
+          <div class="rg">
+            <label class="ro"><input type="radio" name="pay" value="card" checked><span class="t">信用卡<small>VISA・Master・JCB</small></span></label>
+            <div class="ro-more">點擊「立即付款」後，將前往金流平台的安全頁面完成刷卡。</div>
+            <label class="ro"><input type="radio" name="pay" value="linepay"><span class="t">LINE Pay</span></label>
+            <div class="ro-more">點擊「立即付款」後，將前往 LINE Pay 完成付款。</div>
+            <label class="ro"><input type="radio" name="pay" value="atm"><span class="t">ATM／網路銀行轉帳</span></label>
+            <div class="ro-more">下單後會顯示匯款帳號，請於 3 日內完成轉帳，確認入帳後出貨。</div>
+            <label class="ro"><input type="radio" name="pay" value="cod"><span class="t">貨到付款<small>僅限宅配，另加手續費</small></span><span class="p" id="codP"></span></label>
+            <div class="ro-more">請於收貨時將款項交給物流人員。</div>
+          </div>
+        </div>
+        <div class="sec">
+          <h3>發票</h3>
+          <label class="fld"><select name="inv" id="invSel"><option value="cloud">電子發票（寄送至 Email）</option><option value="carrier">手機條碼載具</option><option value="company">公司統一編號</option></select></label>
+          <label class="fld" id="invX" style="display:none"><input name="invno" placeholder=""></label>
+        </div>
+        <label class="chk"><input type="checkbox" name="agree"> 我已閱讀並同意 <a href="#policy" onclick="$('#coX').click()" style="text-decoration:underline">退換貨與隱私權政策</a></label>
+        <button class="paybtn" type="submit" id="payBtn">立即付款</button>
+        <div class="err" id="err"></div>
+      </form>
+      <div id="doneBox" style="display:none"></div>
+      <div class="co-foot"><a href="#policy" onclick="$('#coX').click()">退換貨政策</a><a href="#policy" onclick="$('#coX').click()">隱私權政策</a><span>hello@slowmelt.tw</span></div>
+    </div></div>
+    <aside class="co-r" id="coR"><div id="sumBox"></div></aside>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   商店設定 — 價格、品項、運費、匯款帳號都在這裡改
+   ========================================================= */
+const CONFIG = {
+  freeShip: 1500,       // 滿額免運
+  shipFee: 160,         // 黑貓冷凍運費
+  codFee: 30,           // 貨到付款手續費
+  maxBoxes: 6,          // 每筆訂單限購盒數
+  coupons: { 'SLOWMELT10': 0.9 },  // 折扣碼：0.9 = 打九折
+  bank: { name:'（銀行名稱 / 代碼）', account:'（帳號）', holder:'（戶名）' },
+  // 訂單送出的接收網址（例如 Google Apps Script / 表單後端）。留空 = 只在頁面顯示訂單。
+  orderEndpoint: '',
+  // 信用卡 / LINE Pay 串接後，填入金流付款頁網址（綠界、藍新等）。留空 = 顯示「客服將傳送付款連結」。
+  payUrl: { card:'', linepay:'' }
+};
+const PRODUCTS = [
+  { id:'original', short:'原味', en:'ORIGINAL', zh:'原味生乳酪慢融塔', img:'p-original.jpg',
+    desc:'濃醇奶油乳酪打發成輕盈的生乳酪，水滴尖頂、方形酥塔，最經典的慢融滋味。',
+    opts:[['4入',420],['6入',620],['12入',1180]] },
+  { id:'brulee', short:'焦糖布蕾', en:'CRÈME BRÛLÉE', zh:'焦糖布蕾慢融塔', img:'p-brulee.jpg',
+    desc:'生乳酪表面撒上糖粒現烤炙燒，敲開脆脆的焦糖殼，底下是冰涼綿密的乳酪。',
+    opts:[['4入',460],['6入',680],['12入',1300]] },
+  { id:'tiramisu', short:'可可提拉米蘇', en:'TIRAMISU', zh:'可可提拉米蘇慢融塔', img:'p-tiramisu.jpg',
+    desc:'可可塔殼裡藏著咖啡糖漿夾心，覆上雪白乳酪慕斯與可可粉，微苦微甜。',
+    opts:[['4入',460],['6入',680],['12入',1300]] },
+  { id:'gift', short:'綜合禮盒', en:'GIFT BOX', zh:'慢融綜合禮盒', img:'giftbox.jpg',
+    desc:'原味、焦糖布蕾、可可提拉米蘇綜合 6 入，漸層長型禮盒附棉繩吊卡，送禮首選。',
+    opts:[['6入禮盒',980],['6入禮盒×5（企業）',4650]] }
+];
+const CITIES='臺北市 新北市 基隆市 桃園市 新竹市 新竹縣 苗栗縣 臺中市 彰化縣 南投縣 雲林縣 嘉義市 嘉義縣 臺南市 高雄市 屏東縣 宜蘭縣 花蓮縣 臺東縣'.split(' ');
+
+/* ===== helpers ===== */
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+const money=n=>'NT$ '+n.toLocaleString();
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let cart=store.get('sm_cart',[]);
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
+
+/* ===== render products ===== */
+$('#grid').innerHTML=PRODUCTS.filter(p=>p.id!=='gift').concat(PRODUCTS.filter(p=>p.id==='gift')).map(p=>`
+  <article class="card reveal">
+    <div class="pic"><img src="${p.img.replace('p-','sq-').replace('giftbox','sq-giftbox')}" alt="${p.zh}" loading="lazy"></div>
+    <h3>${p.en}</h3><h4>${p.zh}</h4><p>${p.desc}</p>
+    <div class="tiers">${p.opts.map((o,i)=>`<div class="tier"><span>${o[0]}　<b>${o[1].toLocaleString()}</b> 元</span><button class="add" data-add="${p.id}" data-opt="${i}">加入購物車</button></div>`).join('')}</div>
+    <div class="tax">價格均為含稅價</div>
+  </article>`).join('');
+
+/* ===== cart ===== */
+const find=id=>PRODUCTS.find(p=>p.id===id);
+function lines(){return cart.map(c=>{const p=find(c.id),o=p.opts[c.opt];return{...c,p,label:o[0],price:o[1],sub:o[1]*c.q}})}
+function totals(ship='home',pay='atm'){
+  const sub=lines().reduce((a,l)=>a+l.sub,0);
+  const fee=ship==='pickup'||sub===0?0:(sub>=CONFIG.freeShip?0:CONFIG.shipFee);
+  const cod=pay==='cod'?CONFIG.codFee:0;
+  return{sub,fee,cod,total:sub+fee+cod};
+}
+function save(){store.set('sm_cart',cart);renderCart()}
+function addItem(id,opt){if(cart.reduce((a,c)=>a+c.q,0)>=CONFIG.maxBoxes){toast(`每筆訂單限購 ${CONFIG.maxBoxes} 盒`);return}const f=cart.find(c=>c.id===id&&c.opt===opt);f?f.q++:cart.push({id,opt,q:1});save();toast('已加入購物車：'+find(id).zh+' '+find(id).opts[opt][0])}
+function lineHTML(l,edit){return `<div class="ci"><img src="${l.p.img}" alt=""><div><h5>${l.p.zh}</h5><small>${l.label}｜${money(l.price)}</small>
+  ${edit?`<div class="qty"><button type="button" data-q="${l.id}|${l.opt}|-1">−</button><span>${l.q}</span><button type="button" data-q="${l.id}|${l.opt}|1">＋</button></div>`:`<small> × ${l.q}</small>`}</div>
+  <div class="pr">${money(l.sub)}${edit?`<button class="rm" type="button" data-rm="${l.id}|${l.opt}">移除</button>`:''}</div></div>`}
+function renderCart(){
+  const n=cart.reduce((a,c)=>a+c.q,0);$('#cartN').textContent=n;
+  const L=lines();
+  if(!L.length){$('#cartList').innerHTML='<div class="empty">購物車目前是空的<br><br><a class="btn" href="#products" onclick="closeCart()">去逛逛</a></div>';$('#cartFoot').innerHTML='';return}
+  $('#cartList').innerHTML=L.map(l=>lineHTML(l,true)).join('');
+  const t=totals(),gap=CONFIG.freeShip-t.sub;
+  $('#cartFoot').innerHTML=`<div class="row"><span>商品小計</span><span>${money(t.sub)}</span></div>
+    <div class="row"><span>冷凍宅配運費</span><span>${t.fee?money(t.fee):'免運'}</span></div>
+    <div class="row t"><span>合計</span><span>${money(t.total)}</span></div>
+    <div class="free">${gap>0?`再買 ${money(gap)} 即可免運！`:'已達免運門檻 ✓'}</div>
+    <button class="btn" id="goCo">前往結帳</button>`;
+  $('#goCo').onclick=openCheckout;
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-add]');if(a){addItem(a.dataset.add,+a.dataset.opt);return}
+  const q=e.target.closest('[data-q]');if(q){const[id,o,d]=q.dataset.q.split('|');const it=cart.find(c=>c.id===id&&c.opt==+o);if(+d>0&&cart.reduce((a,c)=>a+c.q,0)>=CONFIG.maxBoxes){toast(`每筆訂單限購 ${CONFIG.maxBoxes} 盒`);return}it.q+=+d;if(it.q<1)cart=cart.filter(c=>c!==it);save();renderSum();return}
+  const r=e.target.closest('[data-rm]');if(r){const[id,o]=r.dataset.rm.split('|');cart=cart.filter(c=>!(c.id===id&&c.opt==+o));save();return}
+});
+function openCart(){$('#drawer').classList.add('on');$('#ov').classList.add('on')}
+function closeCart(){$('#drawer').classList.remove('on');$('#ov').classList.remove('on')}
+$('#cartBtn').onclick=openCart;$('#drawerX').onclick=closeCart;$('#ov').onclick=closeCart;
+$('#menuBtn').onclick=()=>$('#menu').classList.add('on');
+$('#menuX').onclick=()=>$('#menu').classList.remove('on');
+$$('#menu a').forEach(a=>a.onclick=()=>$('#menu').classList.remove('on'));
+document.querySelector('a[href="#policy"]').onclick=()=>{$('#policy').open=true};
+
+/* ===== buy block ===== */
+const GALLERY=['giftbox.jpg','lineup.jpg','p-original.jpg','p-brulee.jpg','p-tiramisu.jpg'];
+let bp={id:'original',opt:0,q:1};
+function renderBuy(){
+  const p=find(bp.id);
+  $('#bTitle').textContent='SLOW MELT '+p.en;$('#bZh').textContent=p.zh;
+  $('#bFlavor').innerHTML=PRODUCTS.map(x=>`<button type="button" class="chip${x.id===bp.id?' on':''}" data-f="${x.id}">${x.short}</button>`).join('');
+  $('#bSize').innerHTML=p.opts.map((o,i)=>`<button type="button" class="chip${i===bp.opt?' on':''}" data-s="${i}">${o[0]}</button>`).join('');
+  $('#bPrice').innerHTML=`${money(p.opts[bp.opt][1])}<small>（含稅）＋運費　詳情<a href="#tShip">請見下方</a></small>`;
+  $('#bQty').textContent=bp.q;
+  $('#accSize').textContent=p.opts.map(o=>o[0]).join('／')+'（每顆約 ? g，待補）';
+  setMain(p.img);
+}
+function setMain(src){$('#gMain').src=src;$$('#thumbs button').forEach(b=>b.classList.toggle('on',b.dataset.g===src))}
+$('#thumbs').innerHTML=GALLERY.map(g=>`<button type="button" data-g="${g}" aria-label="查看照片"><img src="${g}" alt="" loading="lazy"></button>`).join('');
+$('#thumbs').onclick=e=>{const b=e.target.closest('[data-g]');if(b)setMain(b.dataset.g)};
+$('#bFlavor').onclick=e=>{const b=e.target.closest('[data-f]');if(b){bp={id:b.dataset.f,opt:0,q:bp.q};renderBuy()}};
+$('#bSize').onclick=e=>{const b=e.target.closest('[data-s]');if(b){bp.opt=+b.dataset.s;renderBuy()}};
+$('#bMinus').onclick=()=>{bp.q=Math.max(1,bp.q-1);renderBuy()};
+$('#bPlus').onclick=()=>{bp.q=Math.min(CONFIG.maxBoxes,bp.q+1);renderBuy()};
+function addQty(id,opt,q){
+  const total=cart.reduce((a,c)=>a+c.q,0);
+  if(total+q>CONFIG.maxBoxes){toast(`每筆訂單限購 ${CONFIG.maxBoxes} 盒`);return false}
+  const f=cart.find(c=>c.id===id&&c.opt===opt);f?f.q+=q:cart.push({id,opt,q});save();return true;
+}
+$('#bAdd').onclick=()=>{if(addQty(bp.id,bp.opt,bp.q)){toast('已加入購物車');openCart()}};
+$('#bNow').onclick=()=>{if(addQty(bp.id,bp.opt,bp.q))openCheckout()};
+$('#tShip').textContent=`黑貓冷凍宅配全台 NT$${CONFIG.shipFee}，單筆滿 NT$${CONFIG.freeShip.toLocaleString()} 免運；門市自取免運費。`;
+renderBuy();
+
+/* ===== checkout ===== */
+const form=$('#coForm');
+form.city.innerHTML='<option value="">縣市</option>'+CITIES.map(c=>`<option>${c}</option>`).join('');
+(()=>{const d=new Date();d.setDate(d.getDate()+4);$('#dateIn').min=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`})();
+$('#shipP').textContent='NT$ '+CONFIG.shipFee;$('#codP').textContent='+NT$ '+CONFIG.codFee;
+let coupon=null;
+const shipVal=()=>form.ship.value, payVal=()=>form.pay.value;
+function calc(){
+  const t=totals(shipVal(),payVal());
+  const disc=coupon?Math.round(t.sub*(1-coupon.rate)):0;
+  return{...t,disc,total:t.total-disc};
+}
+function sumHTML(){
+  const t=calc();
+  return lines().map(l=>`<div class="oi"><div class="th"><img src="${l.p.img}" alt=""><em>${l.q}</em></div><div>${l.p.zh}<small>${l.label}</small></div><div class="pr">${money(l.sub)}</div></div>`).join('')
+  +(doneOrder?'':`<div class="coupon"><label class="fld"><input class="cpIn" placeholder="折扣碼" value="${coupon?coupon.code:''}"></label><button type="button" class="cpBtn">${coupon?'移除':'套用'}</button></div><div class="cmsg cpMsg">${coupon?'已套用 '+coupon.code:''}</div>`)
+  +`<div class="trow"><span>小計</span><span>${money(t.sub)}</span></div>
+  ${t.disc?`<div class="trow g"><span>折扣（${coupon.code}）</span><span>−${money(t.disc)}</span></div>`:''}
+  <div class="trow"><span>運費</span><span>${shipVal()==='pickup'?'門市自取 免費':(t.fee?money(t.fee):'免運')}</span></div>
+  ${t.cod?`<div class="trow"><span>貨到付款手續費</span><span>${money(t.cod)}</span></div>`:''}
+  <div class="trow tt"><span>總計</span><span><small>TWD</small>${money(t.total)}</span></div>
+  ${!doneOrder&&shipVal()==='home'&&t.sub<CONFIG.freeShip?`<div class="cmsg" style="margin:8px 0 0">再買 ${money(CONFIG.freeShip-t.sub)} 即可免運</div>`:''}`;
+}
+let doneOrder=null;
+function renderSum(){
+  if(!$('#co').classList.contains('on'))return;
+  const html=sumHTML();$('#sumBox').innerHTML=html;$('#msumBox').innerHTML=html;$('#msumTotal').textContent=money(calc().total);
+  const pick=shipVal()==='pickup';
+  $('#addrBox').style.display=pick?'none':'';
+  const cod=form.querySelector('[value=cod]');cod.disabled=pick;
+  if(pick&&payVal()==='cod')form.querySelector('[value=card]').checked=true;
+  $('#payBtn').textContent=payVal()==='atm'||payVal()==='cod'?'確認下單':'立即付款';
+}
+function applyCoupon(box){
+  if(coupon){coupon=null;renderSum();return}
+  const code=(box.querySelector('.cpIn').value||'').trim().toUpperCase(),rate=CONFIG.coupons[code];
+  if(rate){coupon={code,rate};renderSum()}else{box.querySelector('.cpMsg').textContent='折扣碼無效或已過期'}
+}
+document.addEventListener('click',e=>{if(e.target.classList.contains('cpBtn'))applyCoupon(e.target.closest('#sumBox,#msumBox'))});
+document.addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('cpIn')&&e.key==='Enter'){e.preventDefault();applyCoupon(e.target.closest('#sumBox,#msumBox'))}});
+form.addEventListener('change',renderSum);
+$('#invSel').onchange=()=>{const v=$('#invSel').value,x=$('#invX');x.style.display=v==='cloud'?'none':'';x.querySelector('input').placeholder=v==='carrier'?'手機條碼（/ 開頭 8 碼）':'統一編號（8 碼）＋ 公司抬頭'};
+$('#msumBtn').onclick=()=>{const b=$('#msumBox');b.style.display=b.style.display==='none'?'block':'none'};
+function openCheckout(){
+  closeCart();doneOrder=null;$('#co').classList.add('on');document.body.style.overflow='hidden';
+  form.style.display='';$('#doneBox').style.display='none';$('#crumb').innerHTML='購物車 › <b>資訊與付款</b> › 完成訂購';
+  renderSum();$('#co').scrollTop=0;
+}
+$('#coX').onclick=()=>{$('#co').classList.remove('on');document.body.style.overflow='';if(!doneOrder)openCart()};
+
+form.addEventListener('submit',async e=>{
+  e.preventDefault();const err=$('#err');err.style.display='none';$$('.fld.bad').forEach(f=>f.classList.remove('bad'));
+  const fail=(k,msg)=>{err.textContent=msg;err.style.display='block';if(k){form[k].closest('.fld').classList.add('bad');form[k].focus()}};
+  if(!cart.length)return fail(null,'購物車是空的');
+  if(!form.email.checkValidity()||!form.email.value.trim())return fail('email','請輸入正確的電子郵件');
+  if(!form.name.value.trim())return fail('name','請輸入收件人姓名');
+  if(!/^09\d{8}$/.test(form.phone.value.trim()))return fail('phone','手機號碼格式為 09 開頭共 10 碼');
+  if(shipVal()==='home'){if(!form.city.value)return fail('city','請選擇縣市');if(!form.addr.value.trim())return fail('addr','請輸入地址')}
+  if(form.inv.value!=='cloud'&&!form.invno.value.trim())return fail('invno','請填寫發票資訊');
+  if(!form.agree.checked)return fail(null,'請勾選同意退換貨與隱私權政策');
+  const d=new Date(),pad=n=>String(n).padStart(2,'0');
+  const no='SM'+String(d.getFullYear()).slice(2)+pad(d.getMonth()+1)+pad(d.getDate())+String(Math.floor(Math.random()*9000)+1000);
+  const fd=Object.fromEntries(new FormData(form));fd.ship=shipVal();fd.pay=payVal();
+  const order={no,created:d.toISOString(),customer:fd,coupon:coupon&&coupon.code,items:lines().map(l=>({item:l.p.zh,spec:l.label,qty:l.q,price:l.price,subtotal:l.sub,img:l.p.img})),totals:calc()};
+  if(CONFIG.orderEndpoint){try{await fetch(CONFIG.orderEndpoint,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(order)})}catch(x){}}
+  const orders=store.get('sm_orders',[]);orders.push(order);store.set('sm_orders',orders);
+  showDone(order);
+});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function showDone(o){
+  doneOrder=o;renderSum();cart=[];coupon=null;save();
+  form.style.display='none';$('#crumb').innerHTML='購物車 › 資訊與付款 › <b>完成訂購</b>';
+  const c=o.customer,pay=c.pay,url=CONFIG.payUrl[pay],T=o.totals.total;
+  const payName={card:'信用卡',linepay:'LINE Pay',atm:'ATM／網路銀行轉帳',cod:'貨到付款'}[pay];
+  let next='';
+  if(pay==='atm')next=`<div class="bank"><b>請於 3 日內轉帳</b><br>銀行：${esc(CONFIG.bank.name)}<br>帳號：${esc(CONFIG.bank.account)}<br>戶名：${esc(CONFIG.bank.holder)}<br>金額：<b>${money(T)}</b><br><small>轉帳後請回覆帳號後五碼與訂單編號給客服。</small></div>`;
+  else if(pay==='cod')next=`<div class="bank">收貨時請支付 <b>${money(T)}</b> 給物流人員。</div>`;
+  else next=url?`<a class="paybtn" style="display:grid;place-items:center;margin-top:14px" href="${esc(url)}?order=${o.no}&amount=${T}">前往${payName}付款</a>`:`<div class="bank">客服將於 1 個工作天內，以簡訊／Email 傳送${payName}付款連結給您，完成付款後即安排出貨。</div>`;
+  $('#doneBox').innerHTML=`<div class="done-h"><div class="ck">✓</div><div><small>訂單編號 ${o.no}</small><h2>謝謝您，${esc(c.name)}！</h2></div></div>
+   <div class="dbox"><h4>您的訂單已成立</h4>確認信已寄至 ${esc(c.email)}。${next}</div>
+   <div class="dbox"><h4>訂單資訊</h4><div class="g2">
+     <div><b>聯絡資訊</b>${esc(c.email)}<br>${esc(c.phone)}</div>
+     <div><b>付款方式</b>${payName}・${money(T)}</div>
+     <div><b>${c.ship==='pickup'?'取貨方式':'收件地址'}</b>${c.ship==='pickup'?'門市自取':esc(c.name)+'<br>'+esc(c.zip)+' '+esc(c.city)+esc(c.addr)}</div>
+     <div><b>配送方式</b>${c.ship==='pickup'?'門市自取':'黑貓冷凍宅配'}${c.date?'<br>希望到貨：'+esc(c.date):''}</div>
+   </div></div>
+   <button class="paybtn" type="button" style="background:var(--ink);color:#fff;box-shadow:none" onclick="$('#coX').click()">繼續購物</button>`;
+  $('#doneBox').style.display='block';$('#co').scrollTop=0;
+}
+
+/* ===== reveal ===== */
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});
+$$('.reveal').forEach(el=>io.observe(el));
+renderCart();
+</script>
+</body>
+</html>
