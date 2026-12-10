@@ -583,7 +583,7 @@ const CONFIG = {
   coupons: { 'SLOWMELT10': 0.9 },  // 折扣碼：0.9 = 打九折
   bank: { name:'（銀行名稱 / 代碼）', account:'（帳號）', holder:'（戶名）' },
   // 訂單送出的接收網址（例如 Google Apps Script / 表單後端）。留空 = 只在頁面顯示訂單。
-  orderEndpoint: '',
+  orderEndpoint: 'https://script.google.com/macros/s/AKfycbymLqoJE4_TsSnrx1ULQ7S6nRLt_g6N4f8pxwIEESSJdoEw4Z5PwzBzV8XWT6qQCw/exec',
   // 信用卡 / LINE Pay 串接後，填入金流付款頁網址（綠界、藍新等）。留空 = 顯示「客服將傳送付款連結」。
   payUrl: { card:'', linepay:'' }
 };
@@ -752,7 +752,7 @@ form.addEventListener('submit',async e=>{
   const d=new Date(),pad=n=>String(n).padStart(2,'0');
   const no='SM'+String(d.getFullYear()).slice(2)+pad(d.getMonth()+1)+pad(d.getDate())+String(Math.floor(Math.random()*9000)+1000);
   const fd=Object.fromEntries(new FormData(form));fd.ship=shipVal();fd.pay=payVal();
-  const order={no,created:d.toISOString(),customer:fd,coupon:coupon&&coupon.code,items:lines().map(l=>({item:l.p.zh,spec:l.label,qty:l.q,price:l.price,subtotal:l.sub,img:l.p.img})),totals:calc()};
+  const order={no,created:d.toISOString(),customer:fd,coupon:coupon&&coupon.code,items:lines().map(l=>({id:l.id,opt:l.opt,item:l.p.zh,spec:l.label,qty:l.q,price:l.price,subtotal:l.sub})),totals:calc()};
   if(CONFIG.orderEndpoint){try{await fetch(CONFIG.orderEndpoint,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(order)})}catch(x){}}
   const orders=store.get('sm_orders',[]);orders.push(order);store.set('sm_orders',orders);
   showDone(order);
